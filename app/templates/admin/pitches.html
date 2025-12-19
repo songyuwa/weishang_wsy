@@ -1,0 +1,53 @@
+{% extends "admin/_admin_base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div class="h5 mb-3">新增话术</div>
+    <form method="post" action="/admin/pitches/create" class="row g-2">
+      <div class="col-12 col-md-5">
+        <input class="form-control" name="title" placeholder="标题：例如 新客破冰/复购提醒/催单" required />
+      </div>
+      <div class="col-12 col-md-3">
+        <input class="form-control" name="tag" placeholder="标签：新客/复购/售后..." />
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" name="content" rows="4" placeholder="正文：可直接复制给客户" required></textarea>
+      </div>
+      <div class="col-12 d-flex justify-content-end">
+        <button class="btn btn-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="h5 mb-3">话术列表</div>
+    <div class="accordion" id="pitchAccordion">
+      {% for p in pitches %}
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="h{{ p.id }}">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c{{ p.id }}">
+              <span class="fw-semibold">{{ p.title }}</span>
+              {% if p.tag %}
+                <span class="badge text-bg-secondary ms-2">{{ p.tag }}</span>
+              {% endif %}
+            </button>
+          </h2>
+          <div id="c{{ p.id }}" class="accordion-collapse collapse" data-bs-parent="#pitchAccordion">
+            <div class="accordion-body" style="white-space: pre-wrap">{{ p.content }}</div>
+          </div>
+        </div>
+      {% else %}
+        <div class="text-secondary">暂无话术</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

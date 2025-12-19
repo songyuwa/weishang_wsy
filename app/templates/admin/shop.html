@@ -1,0 +1,32 @@
+{% extends "admin/_admin_base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="h5 mb-1">店铺设置（公开页展示）</div>
+    <div class="text-secondary small mb-3">这里的内容客户都能看到：店名、活动、套餐。</div>
+    <form method="post" action="/admin/shop/save" class="row g-2">
+      <div class="col-12">
+        <label class="form-label small text-secondary mb-1">店名</label>
+        <input class="form-control" name="shop_name" value="{{ shop.shop_name }}" />
+      </div>
+      <div class="col-12 col-lg-6">
+        <label class="form-label small text-secondary mb-1">最近活动（公告）</label>
+        <textarea class="form-control" name="announcement" rows="8">{{ shop.announcement }}</textarea>
+      </div>
+      <div class="col-12 col-lg-6">
+        <label class="form-label small text-secondary mb-1">套餐/组合推荐</label>
+        <textarea class="form-control" name="packages" rows="8">{{ shop.packages }}</textarea>
+      </div>
+      <div class="col-12 d-flex justify-content-end mt-2">
+        <button class="btn btn-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

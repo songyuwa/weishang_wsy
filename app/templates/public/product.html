@@ -1,0 +1,58 @@
+{% extends "_shared/base.html" %}
+{% block body %}
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">微商小店</a>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="/">返回首页</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="row g-3">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-1">{{ product.name }}</h1>
+          <div class="text-secondary">{{ product.short_desc }}</div>
+          <div class="mt-3">
+            <span class="badge text-bg-primary">参考价：¥{{ "%.2f"|format(product.price) }}</span>
+          </div>
+          <div class="mt-3">
+            {% if image_urls and image_urls|length > 0 %}
+              <div class="row g-2">
+                {% for u in image_urls %}
+                  <div class="col-6 col-md-4">
+                    <img src="{{ u }}" class="img-fluid rounded border" alt="product image" />
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="ratio ratio-16x9 bg-light rounded border">
+                <div class="d-flex justify-content-center align-items-center text-secondary small">
+                  产品图片位（在后台填图片URL，一行一个）
+                </div>
+              </div>
+            {% endif %}
+          </div>
+          <hr />
+          <div style="white-space: pre-wrap">{{ product.detail }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="fw-semibold">咨询/下单方式</div>
+          <div class="text-secondary small mt-2">
+            这里可以放你的微信号、售后说明、发货时效等（后续我们可以做成可配置）。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+

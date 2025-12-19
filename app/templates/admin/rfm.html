@@ -1,0 +1,68 @@
+{% extends "admin/_admin_base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <div class="h5 mb-1">客户分层（RFM）</div>
+        <div class="text-secondary small">
+          R=距上次购买天数（越小越好），F=购买次数，M=累计实收金额。
+        </div>
+      </div>
+      <form method="post" action="/admin/analytics/rfm/rebuild">
+        <button class="btn btn-outline-primary btn-sm" type="submit">重新计算</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>客户</th>
+            <th>微信/电话</th>
+            <th>最近购买</th>
+            <th>R(天)</th>
+            <th>F(次)</th>
+            <th>M(¥)</th>
+            <th>分层</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for (c, rfm) in rows %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ c.name or "未命名" }}</div>
+                <div class="text-secondary small">{{ c.address }}</div>
+              </td>
+              <td class="text-secondary small">{{ c.wechat_id }} {{ c.phone }}</td>
+              <td>{{ rfm.last_order_date if rfm else "" }}</td>
+              <td>{{ rfm.days_since_last if rfm else "" }}</td>
+              <td>{{ rfm.frequency if rfm else 0 }}</td>
+              <td>¥{{ "%.2f"|format(rfm.monetary) if rfm else "0.00" }}</td>
+              <td>
+                {% if rfm %}
+                  <span class="badge text-bg-primary">{{ rfm.segment }}</span>
+                {% else %}
+                  <span class="badge text-bg-secondary">未分层</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-secondary">暂无客户</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

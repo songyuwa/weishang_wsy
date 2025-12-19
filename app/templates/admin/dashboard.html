@@ -1,0 +1,69 @@
+{% extends "admin/_admin_base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <div class="h5 mb-1">经营总览</div>
+        <div class="text-secondary small">今天：{{ today }}</div>
+      </div>
+      <form method="post" action="/admin/analytics/rfm/rebuild">
+        <button class="btn btn-outline-primary btn-sm" type="submit">刷新RFM分层</button>
+      </form>
+    </div>
+    <hr />
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <div class="p-3 bg-white border rounded">
+          <div class="text-secondary small">今日实收</div>
+          <div class="h4 mb-0">¥{{ "%.2f"|format(today_amount) }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="p-3 bg-white border rounded">
+          <div class="text-secondary small">累计实收</div>
+          <div class="h4 mb-0">¥{{ "%.2f"|format(total_amount) }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="p-3 bg-white border rounded">
+          <div class="text-secondary small">累计订单数</div>
+          <div class="h4 mb-0">{{ total_orders }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="p-3 bg-white border rounded">
+          <div class="text-secondary small">客户数</div>
+          <div class="h4 mb-0">{{ customers }}</div>
+        </div>
+      </div>
+    </div>
+    <hr />
+    <div class="h6 mb-2">近7天销售汇总（数仓表 daily_sales）</div>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>订单数</th>
+            <th>实收合计</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in last7 %}
+            <tr>
+              <td>{{ d.day }}</td>
+              <td>{{ d.order_count }}</td>
+              <td>¥{{ "%.2f"|format(d.amount_sum) }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="text-secondary">暂无汇总数据（先录入订单并点击“刷新RFM分层”即可生成）</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

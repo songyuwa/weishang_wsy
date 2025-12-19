@@ -1,0 +1,36 @@
+{% extends "_shared/base.html" %}
+{% block body %}
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/admin">管理后台</a>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="/">公开页</a>
+      <a class="btn btn-outline-danger btn-sm" href="/admin/logout">退出</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="row g-3">
+    <div class="col-12 col-lg-3">
+      <div class="list-group shadow-sm">
+        <a class="list-group-item list-group-item-action" href="/admin">总览</a>
+        <a class="list-group-item list-group-item-action" href="/admin/orders">订单录入/查询</a>
+        <a class="list-group-item list-group-item-action" href="/admin/customers">客户查询</a>
+        <a class="list-group-item list-group-item-action" href="/admin/products">产品管理</a>
+        <a class="list-group-item list-group-item-action" href="/admin/shop">店铺设置</a>
+        <a class="list-group-item list-group-item-action" href="/admin/pitches">话术库</a>
+        <a class="list-group-item list-group-item-action" href="/admin/analytics/rfm">客户分层（RFM）</a>
+      </div>
+      <div class="text-secondary small mt-3">
+        提示：客户只看公开页；订单与客户信息只在后台展示。
+      </div>
+    </div>
+    <div class="col-12 col-lg-9">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+

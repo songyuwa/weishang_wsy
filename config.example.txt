@@ -1,0 +1,14 @@
+APP_SECRET=change-me
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=admin123
+DB_URL=sqlite:///./data/app.db
+
+# 如果要用 MySQL（Navicat 服务器），把上面 DB_URL 替换成类似：
+# DB_URL=mysql+pymysql://用户名:密码@127.0.0.1:3306/数据库名?charset=utf8mb4
+# 例：
+# DB_URL=mysql+pymysql://root:123456@127.0.0.1:3306/weishang?charset=utf8mb4
+
+# 用法：
+# 1) 复制本文件为 .env（如果你的环境允许）或在系统环境变量里设置同名变量
+# 2) 启动时会自动读取这些变量
+
