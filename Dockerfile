@@ -5,8 +5,11 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
+# 国内环境构建依赖时建议用镜像源（可在构建时用 --build-arg 覆盖）
+ARG PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple
+
 COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install --no-cache-dir -i ${PIP_INDEX_URL} --trusted-host mirrors.cloud.tencent.com -r /app/requirements.txt
 
 COPY app /app/app
 COPY jobs /app/jobs
